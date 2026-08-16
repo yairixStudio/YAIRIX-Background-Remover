@@ -1,0 +1,26 @@
+{
+    "manifest_version": 3,
+    "name": "YAIRIX - Background Remover",
+    "version": "1.1.0",
+    "description": "AI background remover: erase image backgrounds in one click via the ClipDrop API. Requires your own ClipDrop API key (free tier).",
+    "icons": {
+        "16": "icons/icon16.png",
+        "48": "icons/icon48.png",
+        "128": "icons/icon128.png"
+    },
+    "action": {
+        "default_popup": "popup.html",
+        "default_icon": {
+            "16": "icons/icon16.png",
+            "48": "icons/icon48.png",
+            "128": "icons/icon128.png"
+        },
+        "default_title": "YAIRIX - Background Remover"
+    },
+    "permissions": [
+        "storage"
+    ],
+    "host_permissions": [
+        "https://clipdrop-api.co/*"
+    ]
+}

@@ -1,0 +1,59 @@
+YAIRIX - BACKGROUND REMOVER - PRIVACY POLICY
+============================================
+
+Last Updated: August 2026
+
+OVERVIEW
+--------
+YAIRIX - Background Remover is a Chrome extension that removes backgrounds
+from images using the ClipDrop AI API. This privacy policy explains how your
+data is handled.
+
+DATA COLLECTION
+---------------
+We (Yairix Studio) do NOT collect any data. Specifically:
+
+- No personal information is collected by the extension
+- No usage data or analytics are collected
+- No cookies or tracking mechanisms are used
+- No data is shared with us or sold to anyone
+
+IMAGE PROCESSING
+----------------
+Background removal is performed by the third-party ClipDrop API
+(https://clipdrop.co):
+
+- When you choose an image, it is sent over HTTPS directly from your browser
+  to https://clipdrop-api.co for processing, together with your API key
+- The extension has no server of its own; images are never sent anywhere else
+- The processed result is returned to your browser and is not retained by the
+  extension after you close the popup
+- ClipDrop's handling of submitted images is governed by ClipDrop's own
+  privacy policy and terms (https://clipdrop.co)
+
+API KEY STORAGE
+---------------
+Your ClipDrop API key is provided by you and stored locally on your device
+using chrome.storage.local. It is only ever transmitted to the ClipDrop API
+to authenticate your requests. You can replace or remove it at any time from
+the extension popup.
+
+PERMISSIONS
+-----------
+- "storage": used solely to save your ClipDrop API key locally
+- Host access to https://clipdrop-api.co/*: used solely to send images you
+  explicitly choose for background removal
+
+CHANGES TO THIS POLICY
+----------------------
+Any changes to this privacy policy will be reflected in the extension's next
+update with an updated "Last Updated" date.
+
+CONTACT
+-------
+Developer: Yairix Studio (https://yairix.com)
+Email: yairixstudio@gmail.com
+
+CONSENT
+-------
+By using YAIRIX - Background Remover, you consent to this privacy policy.

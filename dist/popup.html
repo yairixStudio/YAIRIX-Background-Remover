@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Background Remover</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h1>Background Remover</h1>
+      <p class="subtitle">הסרת רקע חכמה באמצעות AI</p>
+    </header>
+
+    <main class="main-content">
+      <!-- Error Banner -->
+      <div class="error-banner hidden" id="errorBanner" role="alert"></div>
+
+      <!-- API Key Section -->
+      <div class="api-key-section hidden" id="apiKeySection">
+        <p class="api-key-title">נדרש מפתח ClipDrop API</p>
+        <p class="api-key-subtext">
+          קבל מפתח (עם מכסה חינמית) בכתובת
+          <a href="https://clipdrop.co/apis" target="_blank" rel="noopener noreferrer">clipdrop.co/apis</a>
+        </p>
+        <div class="api-key-row">
+          <input type="password" id="apiKeyInput" dir="ltr" placeholder="הדבק כאן את המפתח" autocomplete="off" spellcheck="false">
+          <button class="btn btn-primary btn-small" id="saveApiKeyBtn">שמור</button>
+        </div>
+        <p class="api-key-note">המפתח נשמר מקומית בדפדפן שלך בלבד</p>
+      </div>
+
+      <!-- Drop Zone -->
+      <div class="drop-zone" id="dropZone">
+        <div class="drop-zone-content">
+          <div class="upload-icon">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="17,8 12,3 7,8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="12" y1="3" x2="12" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p class="drop-text">גרור תמונה לכאן</p>
+          <p class="drop-subtext">או לחץ לבחירת קובץ</p>
+          <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" hidden>
+        </div>
+      </div>
+
+      <!-- Processing View -->
+      <div class="processing-view hidden" id="processingView">
+        <div class="spinner"></div>
+        <p class="processing-text">מעבד את התמונה...</p>
+        <p class="processing-subtext" id="processingSubtext">אנא המתן, זה עשוי לקחת מספר שניות</p>
+      </div>
+
+      <!-- Result View -->
+      <div class="result-view hidden" id="resultView">
+        <div class="comparison-container">
+          <div class="image-box original">
+            <span class="image-label">לפני</span>
+            <img id="originalImage" src="" alt="Original">
+          </div>
+          <div class="image-box result">
+            <span class="image-label">אחרי</span>
+            <div class="transparent-bg">
+              <img id="resultImage" src="" alt="Result">
+            </div>
+          </div>
+        </div>
+        
+        <div class="actions">
+          <button class="btn btn-primary" id="downloadBtn">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="7,10 12,15 17,10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="12" y1="15" x2="12" y2="3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            הורד תמונה
+          </button>
+          <button class="btn btn-secondary" id="newImageBtn">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M23 4v6h-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            תמונה חדשה
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>התמונה נשלחת ל-ClipDrop API לעיבוד • המפתח נשמר מקומית</p>
+      <button class="link-btn" id="changeApiKeyBtn">שינוי מפתח API</button>
+    </footer>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

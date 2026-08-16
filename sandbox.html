@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Background Removal Sandbox</title>
+</head>
+
+<body>
+    <script type="module">
+        import { removeBackground } from 'https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.1/+esm';
+
+        // Listen for messages from the main extension
+        window.addEventListener('message', async (event) => {
+            const { type, imageData, id } = event.data;
+
+            if (type === 'REMOVE_BACKGROUND') {
+                try {
+                    // Convert base64 to blob
+                    const response = await fetch(imageData);
+                    const blob = await response.blob();
+
+                    // Process with progress updates
+                    const config = {
+                        progress: (key, current, total) => {
+                            window.parent.postMessage({
+                                type: 'PROGRESS',
+                                id,
+                                key,
+                                current,
+                                total
+                            }, '*');
+                        }
+                    };
+
+                    // Remove background
+                    const resultBlob = await removeBackground(blob, config);
+
+                    // Convert result to base64
+                    const reader = new FileReader();
+                    reader.onload = () => {
+                        window.parent.postMessage({
+                            type: 'RESULT',
+                            id,
+                            imageData: reader.result
+                        }, '*');
+                    };
+                    reader.readAsDataURL(resultBlob);
+
+                } catch (error) {
+                    window.parent.postMessage({
+                        type: 'ERROR',
+                        id,
+                        error: error.message
+                    }, '*');
+                }
+            }
+        });
+
+        // Signal that sandbox is ready
+        window.parent.postMessage({ type: 'SANDBOX_READY' }, '*');
+    </script>
+</body>
+
+</html>
